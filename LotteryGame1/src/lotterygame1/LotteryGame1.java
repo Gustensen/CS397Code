@@ -19,49 +19,156 @@ public class LotteryGame1 {
         // TODO code application logic here
         System.out.println("Lottery Game Example");
         
-        int selectionCount = 20;
+        int selectionCount = 18;
         int lotterySelection[] = new int[selectionCount];
-        int selectionBound = 63;
+        int selectionBound = 64;
         Random seed = new Random();
         Random rv1 = new Random(selectionBound);
-        rv1.setSeed(seed.nextInt(100000));
+        Random bonus = new Random(selectionBound);
+        int take3_prize = 1000;
+        int take4_prize = 10000;
+        int take5_prize = 100000;
+        
+        // Generates the Winning Picks
+        System.out.println("Winning Picks : ");
         for(int i = 0; i < selectionCount; i++) {
-            lotterySelection[i] = rv1.nextInt(selectionBound) + 1;
+            boolean found = true;
+
+            while (found) {
+                int num = rv1.nextInt(selectionBound) + 1;
+                found = false;
+
+                for (int j = 0; j < i; j++) {
+                    if (lotterySelection[j] == num) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    lotterySelection[i] = num;
+                }
+            }
+
             System.out.print(lotterySelection[i] + " ");
         }
-        System.out.println();
+            System.out.println();
         
-        int take3[] = new int[4];
-        int take4[] = new int[5];
-        int take5[] = new int[6];
+        int take3[] = new int[3];
+        int take4[] = new int[4];
+        int take5[] = new int[5];
         
         
         
-        Random rv2 = new Random(selectionBound);
-        rv2.setSeed(seed.nextInt(100000));
         
+        // Generates Take 3
+        System.out.println("Take 3: ");
+        for(int i = 0; i < 3; i++) {
+            boolean found = true;
+
+            while (found) {
+                int num = rv1.nextInt(selectionBound) + 1;
+                found = false;
+
+                for (int j = 0; j < i; j++) {
+                    if (lotterySelection[j] == num) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    lotterySelection[i] = num;
+                }
+            }
+
+            System.out.print(lotterySelection[i] + " ");
+        }
+            System.out.println();
+        
+        
+        // Generates Take 4
+        System.out.println("Take 4: ");
         for(int i = 0; i < 4; i++) {
-            take3[i] = rv2.nextInt(selectionBound) + 1;
-            System.out.print(take3[i] + " ");
-        }
-        System.out.println();
+            boolean found = true;
+
+            while (found) {
+                int num = rv1.nextInt(selectionBound) + 1;
+                found = false;
+
+                for (int j = 0; j < i; j++) {
+                    if (lotterySelection[j] == num) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    lotterySelection[i] = num;
+                }
+            }
+
+            System.out.print(lotterySelection[i] + " ");
+        }   
+            System.out.println();
         
-        Random rv3 = new Random(selectionBound);
-        rv3.setSeed(seed.nextInt(100000));
+        
+        // Generates Take 5
+        System.out.println("Take 5: ");
         for(int i = 0; i < 5; i++) {
-            take4[i] = rv3.nextInt(selectionBound) + 1;
-            System.out.print(take4[i] + " ");
+            boolean found = true;
+
+            while (found) {
+                int num = rv1.nextInt(selectionBound) + 1;
+                found = false;
+
+                for (int j = 0; j < i; j++) {
+                    if (lotterySelection[j] == num) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    lotterySelection[i] = num;
+                }
+            }
+
+            System.out.print(lotterySelection[i] + " ");
         }
-        System.out.println();
-        
-        Random rv4 = new Random(selectionBound);
-        rv4.setSeed(seed.nextInt(100000));
-        for(int i = 0; i < 6; i++) {
-            take5[i] = rv4.nextInt(selectionBound) + 1;
-            System.out.print(take5[i] + " ");
-        }
-        System.out.println();
+            System.out.println();
        
+        int matches = 0;
+
+        // Count how many numbers in take3 match lotterySelection
+        for (int i = 0; i < take3.length; i++) {
+            for (int j = 0; j < lotterySelection.length; j++) {
+                if (take3[i] == lotterySelection[j]) {
+                    matches++;
+                    break; // stop checking this number once a match is found
+                }
+            }
+        }
+
+        // Base prize
+        int prize = 0;
+
+        if (matches == 3) {
+            prize = take3_prize; // your predefined base prize
+
+            // Check if bonus number is in take3
+            for (int i = 0; i < take3.length; i++) {
+                if (lotterySelection == bonus) {
+                    prize *= 10; // multiply prize if bonus matches
+                    break;
+                }
+            }
+
+            System.out.println("Congrats! You matched " + matches + " numbers and won $" + prize);
+        } else {
+            System.out.println("Sorry, you lost.");
+}
+        }
         
         
     }
