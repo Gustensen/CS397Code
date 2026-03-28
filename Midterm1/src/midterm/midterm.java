@@ -9,7 +9,7 @@ public class midterm {
 
         int selectionCount = 18;
         int selectionBound = 64;
-        Random rv1 = new Random();
+        Random picks = new Random();
 
         int lotterySelection[] = new int[selectionCount];
 
@@ -25,7 +25,7 @@ public class midterm {
             boolean found = true;
 
             while (found) {
-                int num = rv1.nextInt(selectionBound) + 1;
+                int num = picks.nextInt(selectionBound) + 1;
                 found = false;
 
                 for (int j = 0; j < i; j++) {
@@ -55,21 +55,21 @@ public class midterm {
         // GENERATE TAKE 3
         // =========================
         System.out.println("Take 3:");
-        generateTicket(take3, 3, lotterySelection, rv1);
+        generateTicket(take3, 3, lotterySelection, picks);
         printArray(take3);
 
         // =========================
         // GENERATE TAKE 4
         // =========================
         System.out.println("Take 4:");
-        generateTicket(take4, 4, lotterySelection, rv1);
+        generateTicket(take4, 4, lotterySelection, picks);
         printArray(take4);
 
         // =========================
         // GENERATE TAKE 5
         // =========================
         System.out.println("Take 5:");
-        generateTicket(take5, 5, lotterySelection, rv1);
+        generateTicket(take5, 5, lotterySelection, picks);
         printArray(take5);
 
         // =========================
@@ -83,14 +83,14 @@ public class midterm {
     // =========================
     // GENERATE TICKET WITH BONUS
     // =========================
-    public static void generateTicket(int[] ticket, int mainCount, int[] lottery, Random rv1) {
+    public static void generateTicket(int[] ticket, int mainCount, int[] lottery, Random picks) {
 
         // Fill main numbers (unique)
         for (int i = 0; i < mainCount; i++) {
             boolean found = true;
 
             while (found) {
-                int num = rv1.nextInt(64) + 1;
+                int num = picks.nextInt(64) + 1;
                 found = false;
 
                 for (int j = 0; j < i; j++) {
@@ -110,7 +110,7 @@ public class midterm {
         boolean validBonus = false;
 
         while (!validBonus) {
-            int bonus = lottery[rv1.nextInt(lottery.length)];
+            int bonus = lottery[picks.nextInt(lottery.length)];
             validBonus = true;
 
             for (int i = 0; i < mainCount; i++) {

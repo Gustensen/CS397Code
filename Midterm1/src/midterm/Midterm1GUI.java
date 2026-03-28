@@ -5,19 +5,146 @@
  */
 package midterm;
 
+import java.util.Random;
+import javax.swing.JTextArea;
+
 /**
  *
  * @author gdabresil
  */
+
+
+
 public class Midterm1GUI extends javax.swing.JFrame {
 
     /**
      * Creates new form Midterm1GUI
      */
+    
+    Random picks = new Random();
+
+    int[] lotterySelection = new int[18];
+        
+    int [] take3 = new int[4];
+    int [] take4 = new int[5];
+    int [] take5 = new int[6];
+    
+    int take3_prize = 1000;
+    int take4_prize = 10000;
+    int take5_prize = 100000;
+    
+    
     public Midterm1GUI() {
         initComponents();
+    
+    
+    jTextArea1.setRows(20);
+    jTextArea1.setColumns(50);
+    
+    }
+    // =========================
+    // GENERATE TICKET WITH BONUS
+    // =========================
+    public void generateTicket(int[] ticket, int mainCount, int[] lottery, Random picks) {
+
+        // Fill main numbers (unique)
+        for (int i = 0; i < mainCount; i++) {
+            boolean found = true;
+
+            while (found) {
+                int num = picks.nextInt(64) + 1;
+                found = false;
+
+                for (int j = 0; j < i; j++) {
+                    if (ticket[j] == num) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    ticket[i] = num;
+                }
+            }
+        }
+
+        // Generate bonus from lotterySelection but NOT in ticket
+        boolean validBonus = false;
+
+        while (!validBonus) {
+            int bonus = lottery[picks.nextInt(lottery.length)];
+            validBonus = true;
+
+            for (int i = 0; i < mainCount; i++) {
+                if (ticket[i] == bonus) {
+                    validBonus = false;
+                    break;
+                }
+            }
+
+            if (validBonus) {
+                ticket[mainCount] = bonus; // last index = bonus
+            }
+        }
     }
 
+    // =========================
+    // PRINT ARRAY
+    // =========================
+    public void printArray(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            if (i == arr.length - 1) {
+                jTextArea1.append("| Bonus: " + arr[i]);
+            } else {
+                jTextArea1.append(arr[i] + " ");
+            }
+        }
+        jTextArea1.append("\n");
+    }
+
+    // =========================
+    // CHECK WIN LOGIC
+    // =========================
+    public void checkWin(int[] ticket, int mainCount, int[] lottery, int basePrize, String label) {
+
+        int matches = 0;
+
+        // Count matches (ignore bonus index)
+        for (int i = 0; i < mainCount; i++) {
+            for (int j = 0; j < lottery.length; j++) {
+                if (ticket[i] == lottery[j]) {
+                    matches++;
+                    break;
+                }
+            }
+        }
+
+        int prize = 0;
+
+        if (matches == mainCount) {
+            prize = basePrize;
+
+            int bonus = ticket[mainCount];
+
+            // Check if bonus matches lottery (it always will, but we keep logic clean)
+            boolean hasBonus = false;
+
+            for (int i = 0; i < lottery.length; i++) {
+                if (lottery[i] == bonus) {
+                    hasBonus = true;
+                    break;
+                }
+            }
+
+            if (hasBonus) {
+                prize *= 10;
+            }
+
+            jTextArea1.append(label + ": WIN! Matched " + matches + " → Prize: $" + prize);
+        } else {
+            jTextArea1.append(label + ": LOST (Matched " + matches + ")");
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -50,30 +177,32 @@ public class Midterm1GUI extends javax.swing.JFrame {
 
         jTextArea1.setEditable(false);
         jTextArea1.setColumns(20);
+        jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
+        jTextArea1.setWrapStyleWord(true);
         jScrollPane1.setViewportView(jTextArea1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(85, 85, 85)
                 .addComponent(GenerateLottery)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
-                .addComponent(Results)
-                .addGap(55, 55, 55))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 130, Short.MAX_VALUE)
+                .addComponent(Results, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(88, 88, 88))
             .addComponent(jScrollPane1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 235, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(GenerateLottery)
-                    .addComponent(Results))
+                    .addComponent(Results)
+                    .addComponent(GenerateLottery))
                 .addContainerGap())
         );
 
@@ -82,10 +211,58 @@ public class Midterm1GUI extends javax.swing.JFrame {
 
     private void ResultsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResultsActionPerformed
         // TODO add your handling code here:
+        jTextArea1.append("\nRESULTS:\n");
+        
+        checkWin(take3, 3, lotterySelection, take3_prize, "Take 3");
+        checkWin(take4, 4, lotterySelection, take4_prize, "Take 4");
+        checkWin(take5, 5, lotterySelection, take5_prize, "Take 5");    
+        
     }//GEN-LAST:event_ResultsActionPerformed
 
     private void GenerateLotteryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateLotteryActionPerformed
         // TODO add your handling code here:
+        jTextArea1.setText("");
+         
+        // Generate Lottery 
+        for(int i = 0 ; i< lotterySelection.length; i++){
+            boolean found = true;
+            
+            while(found){
+                int num = picks.nextInt(64) + 1;
+                found = false;
+                
+                for(int j = 0; j<i; j++){
+                    if(lotterySelection[j] == num){
+                        found = true;
+                        break;
+                    }
+                }
+                
+                if(!found){
+                    lotterySelection[i] = num;
+                }
+            
+            }
+        }
+        
+        generateTicket(take3, 3,  lotterySelection, picks);
+        generateTicket(take4, 4 , lotterySelection,picks);
+        generateTicket(take5, 5, lotterySelection, picks);
+        
+        //Display 
+        jTextArea1.append("Winning Picks: \n"); 
+        printArray(lotterySelection);
+        
+        jTextArea1.append("\nTake 3: \n");
+        printArray(take3);
+        
+        jTextArea1.append("\nTake 4: \n");
+        printArray(take4);
+        
+        jTextArea1.append("\nTake 5: \n");
+        printArray(take5);
+        
+        
     }//GEN-LAST:event_GenerateLotteryActionPerformed
 
     /**
@@ -129,4 +306,4 @@ public class Midterm1GUI extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;
     // End of variables declaration//GEN-END:variables
-}
+} 
